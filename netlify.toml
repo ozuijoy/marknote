@@ -3,7 +3,7 @@
   publish = ".next"
 
 [build.environment]
-  # Next.js 15 需要 Node 20+；Netlify 亦會自動安裝 Next.js Runtime
+  # Next.js 16 需要 Node 20.9+；Netlify 亦會自動安裝 Next.js Runtime
   NODE_VERSION = "20"
   NPM_FLAGS = "--legacy-peer-deps"
 

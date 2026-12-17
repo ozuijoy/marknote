@@ -33,7 +33,7 @@ import {
  *   Mcp-Method（及 Mcp-Name）標頭；不需 initialize，支援 server/discover。
  * - 舊版 2024-11-05 ～ 2025-11-25：照舊先 initialize。
  *
- * 不使用 cookie session（middleware 放行此路徑），改由 MCP_TOKEN 驗證；
+ * 不使用 cookie session（proxy 放行此路徑），改由 MCP_TOKEN 驗證；
  * 未設定 MCP_TOKEN 時端點回 404，等同停用。
  */
 export const runtime = 'nodejs';

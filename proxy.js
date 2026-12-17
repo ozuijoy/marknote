@@ -8,9 +8,9 @@ const PUBLIC_API = /^\/api\/(health|session|mcp|auth\/(login|logout))$/;
 
 /**
  * 全站守衛：未登入導向 /login，API 回 401。
- * 使用 Edge Runtime，只做 JWT 驗證，不碰資料庫。
+ * Next.js 16 的 proxy（舊稱 middleware），在 Node Runtime 執行，只做 JWT 驗證，不碰資料庫。
  */
-export async function middleware(req) {
+export async function proxy(req) {
   const { pathname, search } = req.nextUrl;
 
   // 不需登入即可存取的端點：
@@ -42,6 +42,6 @@ export async function middleware(req) {
 }
 
 export const config = {
-  // 靜態資源與 Next 內部路徑不進 middleware
+  // 靜態資源與 Next 內部路徑不進 proxy
   matcher: ['/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|manifest.webmanifest).*)'],
 };

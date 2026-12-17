@@ -38,7 +38,7 @@ test('MCP_TOKEN 未提供時跳過', { skip: !TOKEN && '請設定 MCP_TOKEN' }, 
     assert.equal((await rpc({ jsonrpc: '2.0', id: 1, method: 'ping' }, { token: 'wrong' })).status, 401);
   });
 
-  await t.test('不需要 cookie session（middleware 放行）且回 JSON', async () => {
+  await t.test('不需要 cookie session（proxy 放行）且回 JSON', async () => {
     const res = await call('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } });
     assert.equal(res.status, 200);
     assert.equal(res.body.result.serverInfo.name, 'marknote');
